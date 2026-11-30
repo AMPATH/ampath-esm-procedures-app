@@ -58,8 +58,8 @@ export const rejectProcedureRequestModal = getAsyncLifecycle(
 );
 
 // Workspaces
-export const postProcedureForm = getAsyncLifecycle(
-  () => import('./forms/post-procedures/post-procedure-form.component'),
+export const ampathProceduresResultsWorkspace = getAsyncLifecycle(
+  () => import('./forms/procedures-form/procedures-form.workspace'),
   options,
 );
 

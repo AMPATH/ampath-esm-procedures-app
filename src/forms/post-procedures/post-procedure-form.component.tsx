@@ -38,6 +38,7 @@ import { mutate } from "swr";
 import { type CodedCondition, type CodedProvider, type Order } from "../../types";
 import { type Config, StringPath } from "../../config-schema";
 import { useInvalidateProcedureOrders } from "../../resources/procedures.resources";
+import DiagnosisField, { type SelectedDiagnosis } from "./diagnosis-field.component";
 
 const validationSchema = z.object({
   startDatetime: z.date({ required_error: "Start datetime is required" }),
@@ -46,6 +47,12 @@ const validationSchema = z.object({
   procedureReport: z.string({ required_error: "Procedure report is required" }),
   participants: z.string().optional(),
   complications: z.string().optional(),
+  diagnoses: z.array(z.object({
+    uuid: z.string(),
+    display: z.string(),
+    code: z.string().optional(),
+    rank: z.literal(2),
+  })).min(1, "At least one primary diagnosis is required"),
 });
 
 type PostProcedureFormSchema = z.infer<typeof validationSchema>;
@@ -126,7 +133,7 @@ const PostProcedureForm: React.FC<PostProcedureFormProps> = ({
     formState: { errors, isDirty },
     handleSubmit,
   } = useForm<PostProcedureFormSchema>({
-    defaultValues: {},
+    defaultValues: { diagnoses: [] },
     resolver: zodResolver(validationSchema),
   });
 
@@ -221,6 +228,23 @@ const PostProcedureForm: React.FC<PostProcedureFormProps> = ({
         className={styles.formContainer}
       >
       <Stack gap={4}>
+        <Layer>
+          <FormLabel className={styles.formLabel}>
+            {t("diagnosis", "Diagnosis")}
+          </FormLabel>
+          <Controller
+            control={control}
+            name="diagnoses"
+            render={({ field: { value, onChange }, fieldState: { error } }) => (
+              <DiagnosisField
+                value={value as SelectedDiagnosis[]}
+                onChange={onChange}
+                error={error ? t("primaryDiagnosisRequired", "At least one primary diagnosis is required") : undefined}
+              />
+            )}
+          />
+          <p>{t("procedureResultsNotSaved", "Procedure details, including diagnoses, are not currently saved when the order is completed.")}</p>
+        </Layer>
         <Layer>
           <FormLabel className={styles.formLabel}>
             {t("date", "Date")}

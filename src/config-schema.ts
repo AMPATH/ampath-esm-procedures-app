@@ -1,6 +1,60 @@
-import { Type } from '@openmrs/esm-framework';
+import { Type, validators } from '@openmrs/esm-framework';
+
+export const conceptSourceTypes = ['Concept class', 'Concept set', 'Answer to', 'any'] as const;
+export type ConceptSourceType = (typeof conceptSourceTypes)[number];
+
+const sourceTypeDescription = 'How the paired UUID filters concepts: concept class, concept set, answer to, or any.';
 
 export const configSchema = {
+  procedureConceptUuid: {
+    _type: Type.UUID,
+    _default: '8d490bf4-c2cc-11de-8d13-0010c6dffd0f',
+    _description: 'UUID used to filter procedure concept search.',
+  },
+  procedureConceptSourceType: {
+    _type: Type.String,
+    _default: 'Concept class',
+    _description: sourceTypeDescription,
+    _validators: [validators.oneOf(conceptSourceTypes)],
+  },
+  bodySiteConceptUuid: {
+    _type: Type.UUID,
+    _default: '8d491c7a-c2cc-11de-8d13-0010c6dffd0f',
+    _description: 'UUID used to filter body site concept search.',
+  },
+  bodySiteConceptSourceType: {
+    _type: Type.String,
+    _default: 'Concept class',
+    _description: sourceTypeDescription,
+    _validators: [validators.oneOf(conceptSourceTypes)],
+  },
+  statusConceptUuid: {
+    _type: Type.UUID,
+    _default: 'f0d47b45-8303-4cdc-a9f2-c37135a3700f',
+    _description: 'UUID used to filter procedure status options.',
+  },
+  statusConceptSourceType: {
+    _type: Type.String,
+    _default: 'Answer to',
+    _description: sourceTypeDescription,
+    _validators: [validators.oneOf(conceptSourceTypes)],
+  },
+  durationUnitConceptUuid: {
+    _type: Type.UUID,
+    _default: '52e8a934-d57c-4ef0-9fb7-7c15d816b723',
+    _description: 'Parent concept set used to load duration unit options.',
+  },
+  durationUnitConceptSourceType: {
+    _type: Type.String,
+    _default: 'Concept set',
+    _description: sourceTypeDescription,
+    _validators: [validators.oneOf(conceptSourceTypes)],
+  },
+  diagnosisConceptSourceUuid: {
+    _type: Type.UUID,
+    _default: '43aaca5f-d623-43fd-993b-673b5d927cdd',
+    _description: 'Concept source used to display diagnosis codes',
+  },
   procedureOrderTypeUuid: {
     _type: Type.UUID,
     _default: "2315ab24-9a4e-4b36-b189-8e74d2c77394",
@@ -39,6 +93,15 @@ export const configSchema = {
 };
 
 export type Config = {
+  procedureConceptUuid: string;
+  procedureConceptSourceType: ConceptSourceType;
+  bodySiteConceptUuid: string;
+  bodySiteConceptSourceType: ConceptSourceType;
+  statusConceptUuid: string;
+  statusConceptSourceType: ConceptSourceType;
+  durationUnitConceptUuid: string;
+  durationUnitConceptSourceType: ConceptSourceType;
+  diagnosisConceptSourceUuid: string;
   procedureOrderTypeUuid: string;
   proceduresServiceTypedUuid: string;
   enableOdooBilling: boolean;

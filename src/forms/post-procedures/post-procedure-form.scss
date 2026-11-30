@@ -185,3 +185,40 @@
         background-color: $ui-03;
     }
 }
+
+.selectedDiagnoses {
+    li {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.25rem 0;
+    }
+
+    button {
+        cursor: pointer;
+        border: 0;
+        background: transparent;
+        font-size: 1.25rem;
+    }
+}
+
+.diagnosisResults {
+    background-color: $ui-02;
+    max-height: 14rem;
+    overflow-y: auto;
+    border: 1px solid $ui-03;
+
+    button {
+        display: block;
+        width: 100%;
+        padding: 1rem 0.75rem;
+        border: 0;
+        background: transparent;
+        text-align: left;
+        cursor: pointer;
+
+        &:hover, &:focus-visible {
+            background-color: $ui-03;
+        }
+    }
+}

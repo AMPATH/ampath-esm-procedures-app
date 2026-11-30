@@ -154,8 +154,8 @@
   ],
   "workspaces2": [
     {
-      "name": "post-procedure-form-workspace",
-      "component": "postProcedureForm",
+      "name": "ampath-procedure-results-workspace",
+      "component": "ampathProceduresResultsWorkspace",
       "window": "procedures-workspace-window"
     }
   ]

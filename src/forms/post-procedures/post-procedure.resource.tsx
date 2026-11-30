@@ -13,6 +13,19 @@ type Provider = {
   person: OpenmrsResource;
 };
 
+export type DiagnosisConcept = {
+  uuid: string;
+  name: { name: string } | null;
+  conceptClass?: { uuid: string; display: string };
+  mappings?: Array<{
+    conceptMapType: { uuid: string; display: string };
+    conceptReferenceTerm: {
+      code: string;
+      conceptSource: { uuid: string };
+    };
+  }>;
+};
+
 export const useProviders = () => {
   const url = `${restBaseUrl}/provider?v=custom:(uuid,display,person:(uuid,display))`;
   const { data, error, isLoading } = useSWR<{
@@ -50,6 +63,22 @@ export function useConditionsSearch(conditionToLookup: string) {
     searchResults: data?.data?.results ?? [],
     error: error,
     isSearching: isLoading,
+  };
+}
+
+export function useDiagnosisSearch(query: string) {
+  const searchTerm = query.trim();
+  const representation = "custom:(uuid,name,conceptClass,mappings:(conceptMapType:(uuid,display),conceptReferenceTerm:(code,conceptSource:(uuid))))";
+  const url = `${restBaseUrl}/concept?q=${encodeURIComponent(searchTerm)}&v=${representation}`;
+  const { data, error, isLoading } = useSWR<
+    { data: { results: Array<DiagnosisConcept> } },
+    Error
+  >(searchTerm ? url : null, openmrsFetch);
+
+  return {
+    diagnoses: data?.data?.results ?? [],
+    error,
+    isLoading,
   };
 }
 

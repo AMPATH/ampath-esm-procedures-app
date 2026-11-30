@@ -1,9 +1,8 @@
-import React, { useCallback } from 'react';
+import React from 'react';
 import { Button } from '@carbon/react';
 import { useTranslation } from 'react-i18next';
-import { AddIcon, launchWorkspace2, useConfig } from '@openmrs/esm-framework';
-import { type Order } from '@openmrs/esm-framework';
-import { type Config } from '../config-schema';
+import { AddIcon, launchWorkspace2 } from '@openmrs/esm-framework';
+import type { Order } from '../types';
 import styles from './actions.scss';
 
 interface AddProcedureRequestResultsActionProps {
@@ -12,33 +11,13 @@ interface AddProcedureRequestResultsActionProps {
 
 const AddProcedureRequestResultsAction: React.FC<AddProcedureRequestResultsActionProps> = ({ order }) => {
   const { t } = useTranslation();
-  const { procedureOrderTypeUuid } = useConfig<Config>();
 
-  const launchTestResultsWorkspace = () => {
-    launchWorkspace2('post-procedure-form-workspace', {
+  const launchProcedureResultsWorkspace = () =>
+    launchWorkspace2('ampath-procedure-results-workspace', {
+      order,
       patient: order.patient,
-      order
+      formContext: 'creating',
     });
-  };
-
-  const launchProceduresForm = useCallback(
-    () => {
-      console.log(order);
-      return launchWorkspace2('procedures-form-workspace', {
-        formContext: 'creating',
-        procedure: {
-          procedureCoded: {
-            uuid: order?.concept?.uuid,
-            display: order?.concept?.display
-          }
-        }
-      }, {},
-        {
-          patientUuid: order?.patient?.uuid
-        })
-    },
-    [],
-  );
 
   return (
     <Button
@@ -46,7 +25,7 @@ const AddProcedureRequestResultsAction: React.FC<AddProcedureRequestResultsActio
       kind="primary"
       renderIcon={() => <AddIcon className={styles.actionButtonIcon} />}
       iconDescription={t('addProcedureResult', 'Add procedure results')}
-      onClick={launchTestResultsWorkspace}
+      onClick={launchProcedureResultsWorkspace}
       size="sm"
     >
       {t('addProcedureResult', 'Add procedure results')}
