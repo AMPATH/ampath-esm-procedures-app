@@ -48,6 +48,8 @@ jobs:
     steps:
       - name: 📥 Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: 🛠️ Setup Node.js
         uses: actions/setup-node@v4
@@ -60,7 +62,7 @@ jobs:
 
       - name: 🔧 Configure Git
         run: |
-          git config user.email "devs@ampath.or.ke" 
+          git config user.email "devs@ampath.or.ke"
           git config user.name "AMPATH CI"
 
       - name: 🏷️ Version with next tag
@@ -102,7 +104,7 @@ jobs:
 
       - name: 🏷️ Set release version
         run: |
-          RELEASE_VERSION=${{ github.ref_name }}
+          RELEASE_VERSION="${{ github.event.release.tag_name }}"
           RELEASE_VERSION=${RELEASE_VERSION#v}
           yarn version "$RELEASE_VERSION" --immediate
           echo "Publishing release version: $RELEASE_VERSION"
