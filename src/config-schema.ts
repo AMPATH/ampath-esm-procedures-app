@@ -72,7 +72,7 @@ export const configSchema = {
   },
   blockedPaymentModes: {
     _type: Type.Array,
-    _default: ['MPESA', 'CASH'],
+    _default: ['BANK','MOBILE-MONEY', 'CASH'],
     _description: 'Payment modes that require bill generation before picking an order',
   },
   serviceUuid: {

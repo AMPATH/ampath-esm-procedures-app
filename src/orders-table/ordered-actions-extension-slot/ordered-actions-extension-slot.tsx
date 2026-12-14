@@ -4,7 +4,7 @@ import React, { useMemo } from 'react';
 import { useInvalidateBills, useInvalidateOrderBill, useOdooBills, useOrderBill } from '../../bill/bill.resource';
 import { type Config } from '../../config-schema';
 import { InlineLoading } from '@carbon/react';
-import { PreauthRequest } from '../../bill/bill.types';
+import { type PreauthRequest } from '../../bill/bill.types';
 
 interface OrderedActionsExtensionSlotProps {
   order: Order;
